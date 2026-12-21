@@ -57,5 +57,6 @@ All vyant.ai mail is Google Workspace. Do not change MX or SPF.
 ## Related
 
 - Demo gate (demo.vyant.ai): separate private repo `vyantfinancial/vyant-demo-gate`, deployed by Cloudflare Workers Builds. It has its own `CLAUDE.md`.
+- Demo request form ("Book a 20-minute demo"): posts to `https://demo.vyant.ai/request-demo`, which emails platforms@vyant.ai (see the demo gate's CLAUDE.md). If that fails, it falls back to opening the visitor's email app. Deploy the demo gate change before the site change.
 - DMARC: `_dmarc.vyant.ai` = `v=DMARC1; p=none; rua=mailto:dmarc@vyant.ai` (monitoring). Tighten to quarantine, then reject, only after reports look clean and with the owner's approval.
 - Current state and open items: the "Site status" doc in the claude.ai project.
