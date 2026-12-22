@@ -24,6 +24,7 @@ vyant.ai DNS lives in Cloudflare (zone `vyant.ai`) as DNS-only (grey-cloud) reco
 | `privacy/` `licenses/` | vyant.ai/privacy and vyant.ai/licenses: copies of the legal pages with `<base href="/legal/">`. Generated. |
 | `policies/index.html`, `legal/index.html` | Redirects: /policies and /legal open the Terms of Use. Generated. |
 | `partners/shopline/` | SHOPLINE partner landing page, Vyant-branded and `noindex` until its checklist is signed off. Not linked from the site. |
+| `robots.txt` `sitemap.xml` | For search engines. Written by hand: add a public page to `sitemap.xml` when you add one to the site. Leave out unlisted, `noindex` and "coming soon" pages, and don't name them in `robots.txt` either (it is public). |
 | `consent.html` | Cookie banner and the "Cookie Settings" control. `sync-consent.py` copies it into every page with a footer. |
 | `img/team/` | Leadership headshots (Sean, Matus, Julio), cropped so faces match. |
 
