@@ -18,7 +18,6 @@ After changing `index.html`, run `./make-pages.sh` to copy it into those folders
 
 ## Before launch
 
-- Connect the demo request form to a CRM or form backend (it currently shows a notice and sends nothing).
 - Replace the illustrative API snippet under Resources with the published reference.
 
 ## Site policies (Terms of Use, Privacy, Cookies, Disclosures, Licenses)
