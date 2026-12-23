@@ -1,5 +1,10 @@
 # vyant.ai: operating manual
 
+> **The site is temporarily offline (since 2026-12-23, at the owner's request).** Every address shows the holding page in `index.html` and `404.html`.
+> The rest of this manual describes the full site, whose files were removed from `main` in the "Take vyant.ai offline temporarily" commit. The last full version is commit `b56c120`.
+> **To restore, only when the owner says so:** `git revert` the offline commit and push to `main`. The revert also removes this note. Don't add or rebuild site pages on `main` before then.
+> `CNAME`, GitHub Pages and DNS stay as they are, so the domain stays claimed.
+
 The public website of Vyant Financial, Inc. Static files, served by **GitHub Pages** from `main` of this repo (`CNAME` = vyant.ai).
 The repo is **`vyantfinancial/Vyant`** (public), in the vyantfinancial GitHub organization since 2026-12-16; the old `sotoolePPN/Vyant` URL only redirects. vyant.ai is a verified domain on the vyantfinancial org. Pages: deploy from branch `main`, `/` (root), Enforce HTTPS on.
 vyant.ai DNS lives in Cloudflare (zone `vyant.ai`) as DNS-only (grey-cloud) records pointing at GitHub. Do not proxy them or point them elsewhere.
