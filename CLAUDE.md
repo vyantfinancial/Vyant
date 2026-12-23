@@ -1,8 +1,8 @@
 # vyant.ai: operating manual
 
-> **The site is temporarily offline (since 2026-12-23, at the owner's request).** Every address shows the holding page in `index.html` and `404.html`.
+> **The site is temporarily offline (since 2026-12-23, at the owner's request).** Every address redirects to https://banxware.com/us from `index.html` and `404.html` (owner's request, 2026-12-23; short term).
 > The rest of this manual describes the full site, whose files were removed from `main` in the "Take vyant.ai offline temporarily" commit. The last full version is commit `b56c120`.
-> **To restore, only when the owner says so:** `git revert` the offline commit and push to `main`. The revert also removes this note. Don't add or rebuild site pages on `main` before then.
+> **To restore, only when the owner says so:** `git revert` the "Redirect vyant.ai to banxware.com/us" commit, then the offline commit, and push to `main`. The reverts also remove this note. Reverting only the redirect brings back the "temporarily offline" page. Don't add or rebuild site pages on `main` before then.
 > `CNAME`, GitHub Pages and DNS stay as they are, so the domain stays claimed.
 
 The public website of Vyant Financial, Inc. Static files, served by **GitHub Pages** from `main` of this repo (`CNAME` = vyant.ai).
