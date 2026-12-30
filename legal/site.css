@@ -68,6 +68,8 @@ footer.sitefoot .mark{color:var(--ink)}
 footer.sitefoot .muted{color:var(--muted)}
 footer.sitefoot .small{font-size:.86rem}
 footer.sitefoot .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;max-width:90ch}
+footer.sitefoot .nmls{margin-top:12px;color:var(--muted);font-size:.8rem}
+footer.sitefoot .nmls a{text-decoration:underline}
 footer.sitefoot .fine{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-top:18px;color:var(--muted);font-size:.82rem}
 footer.sitefoot .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 @media (max-width:900px){footer.sitefoot .cols{grid-template-columns:repeat(2,1fr)}}
