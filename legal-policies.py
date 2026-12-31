@@ -19,6 +19,7 @@ import html, pathlib, re
 root = pathlib.Path(__file__).resolve().parent
 legal = root / "legal"
 EFFECTIVE = "December 15, 2026"
+EFFECTIVE_BY_PAGE = {"disclosures.html": "January 1, 2027"}      # pages revised since
 
 # ---- page list: file, menu label, title, meta line, crumb, card summary ----
 POLICIES = [
@@ -42,9 +43,28 @@ BODIES = {
     "cookies.html": COMING.format(what="Vyant's Cookie Policy") +
         '<p>Questions: <a href="mailto:legal@vyant.ai">legal@vyant.ai</a>.</p>',
     "disclosures.html":
-        '<p>Vyant is not a lender. Financing is provided by partner lenders, who make their own credit decisions. '
-        'All offers are subject to approval, and terms vary. Examples and figures marked illustrative are not offers of credit. '
-        'All applications are subject to lender review and approval.</p>',
+        '<p>Vyant Financial, Inc. operates a technology platform that connects US companies with independent lenders. '
+        'We are not a lender. Lenders make their own credit decisions. We do not offer every financing option on the market.</p>'
+        '<h2 id="how-we-are-paid">How we are paid</h2>'
+        '<p>Lenders pay us a commission when your financing is funded. The amount varies by lender and product, and may affect '
+        'which offers you see and their order. Except on SBA loans, our commission increases the interest rate or cost of your '
+        'financing, and so the total you repay. We do not charge you a separate fee. If a platform introduced you, we share part '
+        'of our commission with it.</p>'
+        '<h2 id="eligibility">Eligibility</h2>'
+        '<p>We accept applications only from corporations and limited liability companies, not from sole proprietors or '
+        'partnerships. Financing is for business purposes only, is subject to lender approval and is not available in every '
+        'state. Applicants must be 18 or older. Lenders may require a personal guarantee.</p>'
+        '<h2 id="credit-checks">Credit checks</h2>'
+        '<p>Checking your offers does not affect your personal credit score. If you accept an offer, the lender may run a hard inquiry.</p>'
+        '<h2 id="sba-loans">SBA loans</h2>'
+        '<p>SBA loans are made by participating lenders and partly guaranteed by the US Small Business Administration. Our '
+        'commission does not increase the interest rate or cost of an SBA loan. Vyant is not a government agency.</p>'
+        '<h2 id="examples">Examples on this site</h2>'
+        '<p>Examples and figures marked illustrative are not offers of credit.</p>'
+        '<h2 id="contact">Company details</h2>'
+        '<p>Vyant Financial, Inc., 12 East 49th Street, New York, NY 10017. <a href="tel:+16463891781">(646) 389-1781</a>. '
+        'NMLS ID 2930108. An NMLS ID is not a license. State registrations will be listed at '
+        '<a href="/licenses/">vyant.ai/licenses</a>.</p>',
     "licenses.html": COMING.format(what="The list of states where Vyant is registered or licensed as a commercial financing broker") +
         '<p>Questions: <a href="mailto:legal@vyant.ai">legal@vyant.ai</a>.</p>',
 }
@@ -140,7 +160,7 @@ def page(f, label, title, meta, summary):
     group = "Other" if f in OTHER else "Terms and policies"
     main = (f'<main class="doc"><p class="crumb"><a href="index.html">Legal</a> / {group}</p>\n'
             f"<h1>{title}</h1>\n"
-            + ("" if "soon-note" in body else f'<p class="meta"><span>Effective {EFFECTIVE}</span><span>{meta}</span></p>\n') +
+            + ("" if "soon-note" in body else f'<p class="meta"><span>Effective {EFFECTIVE_BY_PAGE.get(f, EFFECTIVE)}</span><span>{meta}</span></p>\n') +
             f'<p class="meta"><span>{meta}</span></p>\n' * ("soon-note" in body) +
             f'<article class="body">{body}</article>\n</main>')
     s = re.sub(r'<main class="doc">.*?</main>', lambda _: main, s, count=1, flags=re.S)
