@@ -150,7 +150,7 @@ Our email, call and text practices follow the CAN-SPAM Act, the Telemarketing Sa
 
 9\. Cookies, Tracking and Opt-Out Signals
 
-We and our partners use cookies, web beacons (pixel tags), log files, local storage and similar technologies to run the Services, remember your choices, understand how the Services are used and prevent fraud. They fall into three groups, which you can control through our cookie banner and the “Cookie Settings” link in our website footer. Our [Cookie Policy](cookies.html) describes them in detail:
+We and our partners use cookies, web beacons (pixel tags), log files, local storage and similar technologies to run the Services, remember your choices, understand how the Services are used and prevent fraud. They fall into three groups, which you can control through our cookie banner and the “Cookie Settings” link in our website footer. Our [Cookie Policy](/cookies/) describes them in detail:
 
 - **Strictly necessary:** needed for the Services to work securely, such as keeping you signed in and remembering your cookie choice. These are always on.
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Copy the cookie banner block (consent.html) into every page that has a footer:
-index.html, legal/*.html, privacy/, licenses/ and partners/**. Safe to run more than once.
+index.html, legal/*.html, privacy/, terms/, cookies/, licenses/ and partners/**. Safe to run more than once.
 Run by make-pages.sh and legal-brand.py; set the Google Analytics ID in consent.html only."""
 import pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent
 block = (root / "consent.html").read_text(encoding="utf-8").strip()
 pages = [root / "index.html", *sorted((root / "legal").glob("*.html")),
-         root / "privacy" / "index.html", root / "licenses" / "index.html", *sorted((root / "partners").glob("**/*.html"))]
+         *(root / d / "index.html" for d in ("privacy", "terms", "cookies", "licenses")), *sorted((root / "partners").glob("**/*.html"))]
 n = 0
 for p in pages:
     if not p.exists():
