@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 python3 sync-consent.py
-for v in platforms products capital resources about; do
+for v in platforms products capital resources about contact-us; do
   mkdir -p "$v"
   cp index.html "$v/index.html"
 done

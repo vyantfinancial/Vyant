@@ -62,7 +62,8 @@ footer.sitefoot .cols{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap
 footer.sitefoot h4{font:600 .92rem var(--display);margin:0 0 10px;letter-spacing:-0.01em}
 footer.sitefoot p{margin:0}
 footer.sitefoot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer.sitefoot a{text-decoration:none;color:var(--muted)}
+footer.sitefoot a,footer.sitefoot .soon{text-decoration:none;color:var(--muted)}
+footer.sitefoot .soon span{white-space:nowrap;font-size:.78rem;opacity:.85}
 footer.sitefoot a:hover,footer.sitefoot a[aria-current]{color:var(--ink)}
 footer.sitefoot .mark{color:var(--ink)}
 footer.sitefoot .muted{color:var(--muted)}

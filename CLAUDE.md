@@ -17,8 +17,8 @@ vyant.ai DNS lives in Cloudflare (zone `vyant.ai`) as DNS-only (grey-cloud) reco
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole main site: one page, inline CSS and JS. Views (home, products, capital, resources, about) switch by path on vyant.ai and by `#hash` in the preview. |
-| `platforms/` `products/` `capital/` `resources/` `about/` `404.html` | Copies of `index.html` made by `make-pages.sh`. Never edit them by hand. |
+| `index.html` | The whole main site: one page, inline CSS and JS. Views (home, products, capital, resources, about, contact-us) switch by path on vyant.ai and by `#hash` in the preview. |
+| `platforms/` `products/` `capital/` `resources/` `about/` `contact-us/` `404.html` | Copies of `index.html` made by `make-pages.sh`. Never edit them by hand. |
 | `legal/` | Legal pages. The platform documents come from another build (see below); `legal-brand.py` adds the site header, footer, fonts, menu groups and the policy pages. |
 | `legal-src/` | Markdown sources for `terms-of-use.md`, `privacy-policy.md` and `cookie-policy.md`, rendered by `legal-policies.py`. |
 | `privacy/` `terms/` `cookies/` `licenses/` | vyant.ai/privacy, /terms, /cookies and /licenses: copies of the legal pages with `<base href="/legal/">`. Generated. |
@@ -36,6 +36,11 @@ vyant.ai DNS lives in Cloudflare (zone `vyant.ai`) as DNS-only (grey-cloud) reco
 - Terms, Privacy and Cookies are standalone pages without the side menu. Their old `/legal/*.html` addresses still work and name the short address as canonical. Link to the short addresses.
 - **DPA 3.3** includes "model improvement" (owner-approved on 2026-12-09). A rebuild from the other chat's source will drop it unless that source has it too. Check after every handover.
 - Company name everywhere: **Vyant Financial, Inc.**, 12 East 49th Street, New York, NY 10017.
+
+### Contact Us page
+- The phone number shows on vyant.ai/contact-us (Sales and Headquarters) and the Disclosures page, not in the footer (owner's choice, 2027-01-01).
+- The address is `contact-us` because `#contact` is the demo form at the foot of every main page.
+- The HQ map is an inline SVG. An embedded Google map would load third-party content before consent, so check the Cookie Policy first if that changes.
 
 ### Analytics and consent
 - Every page has the Google tag for Tag Manager container **GTM-N87Z4Q84** immediately after `<head>`, preceded by Consent Mode defaults (all "denied").
