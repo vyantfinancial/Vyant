@@ -59,7 +59,7 @@ vyant.ai DNS lives in Cloudflare (zone `vyant.ai`) as DNS-only (grey-cloud) reco
 
 ## Email addresses used on the site
 
-platforms@, capital@, careers@, support@, legal@, privacy@ and dmarc@vyant.ai.
+platforms@, capital@, careers@, support@, tech@ (Technical Support on Contact Us), legal@, privacy@ and dmarc@vyant.ai.
 All vyant.ai mail is Google Workspace. Do not change MX or SPF.
 
 ## Related
