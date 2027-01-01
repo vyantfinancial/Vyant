@@ -32,7 +32,6 @@ def site_footer():
     f = re.search(r'<footer>.*?</footer>', site, re.S).group(0)
     # section links become /page/#section so they work from outside the single-page site
     f = re.sub(r'href="([^"#]*)" data-sec="([^"]+)"', r'href="\1#\2"', f)
-    f = f.replace('<a href="/legal/">Legal</a>', '<a href="/legal/" aria-current="page">Legal</a>')
     return f.replace('<footer>', '<footer class="sitefoot">', 1)
 
 SUBNAV = ('<div class="legalbar"><div class="wrap legalbar-in">'
@@ -48,17 +47,8 @@ SCRIPT = ('<script>(function(){var n=document.getElementById("nav"),b=document.g
           'l=/^\\/legal\\/([a-z-]+\\.html)$/.exec(h),m=/^\\/([a-z-]*)\\/?(#.*)?$/.exec(h);'
           'if(l){a.setAttribute("href",l[1]);return}if(!m)return;'
           'if(m[1]==="legal"){a.setAttribute("href","index.html");return}'
-          'if(m[1]==="privacy"||m[1]==="licenses"){a.setAttribute("href",m[1]+".html");return}'
+          'if(/^(privacy|terms|cookies|licenses)$/.test(m[1])){a.setAttribute("href",m[1]+".html");return}'
           'a.setAttribute("href","../index.html"+(m[1]?"#"+m[1]:""))})})();</script>')
-
-HUB_INTRO = (
-    '<p>The terms, policies and disclosures that apply when you use Vyant, whether you are a business looking for financing '
-    'or a platform offering Vyant to your customers.</p>\n'
-    '<p class="order"><strong>Businesses:</strong> the <a href="terms.html">Terms of Use</a> and '
-    '<a href="privacy.html">Privacy Policy</a> cover your use of Vyant and the information you share.</p>\n'
-    '<p class="order"><strong>Platform partners:</strong> one agreement, accepted when you sign up. Each service and market '
-    'you switch on adds a standard exhibit, with nothing to negotiate or sign. If documents conflict, the most specific wins: '
-    'a signed Order Form, then the DPA for personal data, then the Market Exhibit, the Service Terms and the General Terms.</p>\n')
 
 header, footer = site_header(), site_footer()
 changed = 0
@@ -84,27 +74,12 @@ for page in sorted(legal.glob("*.html")):
     s = re.sub(r'(<div class="foot"><div class="wrap footin">.*?</div>)</footer>', r'\1</div>', s, count=1, flags=re.S)
     s = re.sub(r'<footer class="sitefoot">.*?</footer>', '', s, flags=re.S)
     s = re.sub(r'(<div class="foot"><div class="wrap footin">.*?</div></div>)', lambda m: m.group(1) + footer, s, count=1, flags=re.S)
-    # hub: no stacked-documents graphic; its precedence note moves into the intro
-    fig = re.search(r'<figure class="stackfig".*?</figure>', s, re.S)
-    if fig:
-        cap = re.search(r'<figcaption>(.*?)</figcaption>', fig.group(0), re.S)
-        s = s[:fig.start()] + s[fig.end():]
-        if cap:
-            s = s.replace('<p class="small">Questions about these terms:',
-                          '<p class="order">' + cap.group(1).strip() + '</p>\n<p class="small">Questions about these terms:', 1)
     s = re.sub(r'<script>\(function\(\)\{var n=document\.getElementById\("nav"\).*?</script>\n?', '', s, flags=re.S)
     # no "On this page" chip row on the document pages
     s = re.sub(r'<nav class="toc[^"]*" aria-label="On this page">.*?</nav>\n?', '', s, flags=re.S)
     # no legal sub-bar under the site header (the breadcrumb, sidebar and footer link cover it)
     s = re.sub(r'<div class="legalbar">.*?</nav></div></div>', '', s, count=1, flags=re.S)
-    # hub intro: general, for businesses, platforms and site visitors alike
-    s = re.sub(r'(<div class="lead"><h1>[^<]*</h1>).*?(<p class="small">Questions about these terms:)',
-               lambda m: m.group(1) + HUB_INTRO + m.group(2).replace("Questions about these terms:", "Questions about any of these documents:"),
-               s, count=1, flags=re.S)
-    s = s.replace('<h2 id="agreement">Agreement</h2>', '<h2 id="agreement">Platform agreement</h2>', 1)
     s = s.replace('<p class="navg">Agreement</p>', '<p class="navg">Platform agreement</p>', 1)
-    # hub headline
-    s = s.replace('<div class="lead"><h1>Legal terms for Vyant platform partners</h1>', '<div class="lead"><h1>Legal</h1>', 1)
     if 'id="burger"' in s:
         anchor = '<!-- vyant-consent:' if '<!-- vyant-consent:' in s else '</body>'
         s = s.replace(anchor, SCRIPT + '\n' + anchor, 1)
@@ -112,7 +87,7 @@ for page in sorted(legal.glob("*.html")):
         page.write_text(s, encoding="utf-8"); changed += 1
 print(f"branded {changed} legal page(s)")
 
-# then the site policy pages, /privacy, /licenses and the /policies redirect
+# then the Legal page, the site policy pages, their short addresses and the /policies redirect
 import runpy
 runpy.run_path(str(root / "legal-policies.py"))
 

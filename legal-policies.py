@@ -3,16 +3,17 @@
 
 Run by legal-brand.py after it brands the pages; safe to run more than once.
 
+  legal/index.html        vyant.ai/legal: the Legal page, a list of every document in the side menu
   legal/terms.html        Terms of Use, from legal-src/terms-of-use.md
-  legal/privacy.html      Privacy Policy (coming soon)
-  legal/cookies.html      Cookie Policy (coming soon)
+  legal/privacy.html      Privacy Policy, from legal-src/privacy-policy.md
+  legal/cookies.html      Cookie Policy, from legal-src/cookie-policy.md
   legal/disclosures.html  Disclosures
   legal/licenses.html     Licenses and registrations (coming soon)
-  privacy/index.html      vyant.ai/privacy  -> the Privacy Policy, at that address
-  licenses/index.html     vyant.ai/licenses -> the licenses page, at that address
+  privacy/ terms/ cookies/ licenses/   the same pages at their short addresses (SHORT)
   policies/index.html     vyant.ai/policies -> moved to vyant.ai/legal (redirect)
 
-It also adds a "Terms and policies" group to the side menu of every legal page and to the legal home page.
+Terms, Privacy and Cookies stand alone, without the side menu (STANDALONE).
+It also adds a "Terms and policies" group to the side menu of the other legal pages.
 """
 import html, pathlib, re
 
@@ -132,11 +133,13 @@ def md_body(name, ph=False):
 # ---- shared pieces ----
 TOP = ("terms.html", "privacy.html", "cookies.html")          # "Terms and policies", first in the menu
 OTHER = ("disclosures.html", "licenses.html")                 # joined to the Support group, renamed "Other"
+STANDALONE = TOP                                              # their own pages, without the side menu
+SHORT = {"terms.html": "/terms/", "privacy.html": "/privacy/", "cookies.html": "/cookies/", "licenses.html": "/licenses/"}
 CUR = ' aria-current="page"'
 
 def add_menu(s, current=None):
     lab = {f: label for f, label, *_ in POLICIES}
-    li = lambda f, cls="": f'<li{cls}><a href="{f}"{CUR if f == current else ""}>{lab[f]}</a></li>'
+    li = lambda f, cls="": f'<li{cls}><a href="{SHORT.get(f, f)}"{CUR if f == current else ""}>{lab[f]}</a></li>'
     s = re.sub(r'<p class="navg">Terms and policies</p><ul class="pol">.*?</ul>', '', s, flags=re.S)
     s = re.sub(r'<li class="pol-x">.*?</li>', '', s, flags=re.S)
     s = s.replace('<p class="navg">Support</p>', '<p class="navg">Other</p>', 1)
@@ -157,8 +160,12 @@ def page(f, label, title, meta, summary):
     s = add_menu(s, f)
     body = (terms_body() if f == "terms.html" else md_body("privacy-policy.md") if f == "privacy.html"
             else md_body("cookie-policy.md", ph=True) if f == "cookies.html" else BODIES[f])
+    if f in SHORT:
+        s = s.replace("<title>", f'<link rel="canonical" href="https://vyant.ai{SHORT[f]}">\n<title>', 1)
+    if f in STANDALONE:
+        s = re.sub(r'<div class="wrap docgrid"><aside class="side">.*?</aside>', '<div class="wrap docgrid solo">', s, count=1, flags=re.S)
     group = "Other" if f in OTHER else "Terms and policies"
-    main = (f'<main class="doc"><p class="crumb"><a href="index.html">Legal</a> / {group}</p>\n'
+    main = (f'<main class="doc"><p class="crumb"><a href="/legal/">Legal</a> / {group}</p>\n'
             f"<h1>{title}</h1>\n"
             + ("" if "soon-note" in body else f'<p class="meta"><span>Effective {EFFECTIVE_BY_PAGE.get(f, EFFECTIVE)}</span><span>{meta}</span></p>\n') +
             f'<p class="meta"><span>{meta}</span></p>\n' * ("soon-note" in body) +
@@ -177,22 +184,25 @@ for f in sorted(legal.glob("*.html")):
     if n != s:
         f.write_text(n, encoding="utf-8")
 
-# legal home: "Terms and policies" cards first; Disclosures and Licenses join Support, renamed "Other"
-hub = (legal / "index.html").read_text(encoding="utf-8")
-card = lambda f, cls="card": next(f'<a class="{cls}" href="{f}"><span class="ct">{label}</span><span class="cs">{html.escape(summary)}</span>'
-                                  f'<span class="ca">{meta}</span></a>' for g, label, title, meta, summary in POLICIES if g == f)
-hub = re.sub(r'<h2 id="terms-and-policies">.*?</div>\n?', "", hub, flags=re.S)
-hub = re.sub(r'<a class="card pol-x" href="[^"]*">.*?</a>', "", hub, flags=re.S)
-hub = hub.replace('<section class="wrap list">',
-                  '<section class="wrap list"><h2 id="terms-and-policies">Terms and policies</h2><div class="cards">'
-                  + "".join(card(f) for f in TOP) + '</div>\n', 1)
-hub = hub.replace('<h2 id="support">Support</h2>', '<h2 id="other">Other</h2>', 1)
-hub = re.sub(r'(<h2 id="other">Other</h2><div class="cards">.*?)(</div>)',
-             lambda m: m[1] + "".join(card(f, "card pol-x") for f in OTHER) + m[2], hub, count=1, flags=re.S)
-(legal / "index.html").write_text(hub, encoding="utf-8")
+# vyant.ai/legal: every document, grouped as in the side menu
+def hub():
+    s = add_menu(template)
+    side = re.search(r'<aside class="side">(.*?)</aside>', s, re.S)[1].replace(CUR, "")
+    groups = re.findall(r'<p class="navg">(.*?)</p>\s*<ul[^>]*>(.*?)</ul>', side, re.S)
+    rows = "".join(f'<section><h2>{g}</h2><ul>{re.sub(r"<li[^>]*>", "<li>", lis)}</ul></section>\n' for g, lis in groups)
+    s = re.sub(r"<title>.*?</title>", '<link rel="canonical" href="https://vyant.ai/legal/">\n<title>Legal | Vyant</title>', s, count=1)
+    s = re.sub(r'<meta name="claude:search" content="[^"]*">',
+               '<meta name="description" content="Vyant\'s terms, policies, disclosures and platform agreements.">', s, count=1)
+    s = re.sub(r'<div class="wrap docgrid">.*?</main>\s*</div>',
+               lambda _: f'<main class="wrap legalindex"><h1>Legal</h1>\n{rows}</main>', s, count=1, flags=re.S)
+    s = s.replace('<a href="/legal/">Legal</a>', f'<a href="/legal/"{CUR}>Legal</a>')
+    (legal / "index.html").write_text(s, encoding="utf-8")
+    return len(re.findall("<li>", rows))
+print("Legal page lists", hub(), "documents")
 
 # short addresses: the page itself, with links resolved from /legal/
-for short, f in (("privacy", "privacy.html"), ("licenses", "licenses.html")):
+for f, short in SHORT.items():
+    short = short.strip("/")
     s = (legal / f).read_text(encoding="utf-8").replace("<head>", '<head><base href="/legal/">', 1)
     (root / short).mkdir(exist_ok=True)
     (root / short / "index.html").write_text(s, encoding="utf-8")
@@ -200,21 +210,11 @@ for short, f in (("privacy", "privacy.html"), ("licenses", "licenses.html")):
 # vyant.ai/policies moved to vyant.ai/legal
 REDIRECT = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved to vyant.ai/legal</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="https://vyant.ai/legal/">
-<script>var m={"#l-privacy":"/privacy/","#l-terms":"/legal/terms.html","#l-cookies":"/legal/cookies.html","#l-disclosures":"/legal/disclosures.html"};
-location.replace(m[location.hash]||"/legal/terms.html");</script>
-<meta http-equiv="refresh" content="0; url=/legal/terms.html"></head>
-<body><p>This page has moved to <a href="/legal/terms.html">vyant.ai/legal</a>.</p></body></html>
+<script>var m={"#l-privacy":"/privacy/","#l-terms":"/terms/","#l-cookies":"/cookies/","#l-disclosures":"/legal/disclosures.html"};
+location.replace(m[location.hash]||"/legal/");</script>
+<meta http-equiv="refresh" content="0; url=/legal/"></head>
+<body><p>This page has moved to <a href="/legal/">vyant.ai/legal</a>.</p></body></html>
 """
 (root / "policies").mkdir(exist_ok=True)
 (root / "policies" / "index.html").write_text(REDIRECT, encoding="utf-8")
-print("built", len(POLICIES), "policy pages, /privacy, /licenses and the /policies redirect")
-
-# no legal home page: vyant.ai/legal opens the Terms of Use
-HUB = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Legal | Vyant</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://vyant.ai/legal/terms.html">
-<script>location.replace("terms.html"+location.hash);</script>
-<meta http-equiv="refresh" content="0; url=terms.html"></head>
-<body><p><a href="terms.html">Vyant Terms of Use</a></p></body></html>
-"""
-(legal / "index.html").write_text(HUB, encoding="utf-8")
-print("legal/index.html now opens the Terms of Use")
+print("built", len(POLICIES), "policy pages, their short addresses and the /policies redirect")

@@ -23,9 +23,10 @@ After changing `index.html`, run `./make-pages.sh` to copy it into those folders
 ## Site policies (Terms of Use, Privacy, Cookies, Disclosures, Licenses)
 
 These live in the legal hub too, built by `legal-policies.py` (run automatically by `legal-brand.py`):
-`legal/terms.html` comes from `legal-src/terms-of-use.md`; Privacy, Cookies and Licenses are "coming soon" pages
-whose text is in the script. It also writes `privacy/index.html` (vyant.ai/privacy), `licenses/index.html`
-(vyant.ai/licenses) and `policies/index.html`, which redirects the old vyant.ai/policies address to vyant.ai/legal.
+Terms, Privacy and Cookies come from the Markdown in `legal-src/` and are standalone pages without the side menu;
+the text of Disclosures and Licenses is in the script. It also writes the Legal page (`legal/index.html`, vyant.ai/legal),
+the short addresses vyant.ai/terms, /privacy, /cookies and /licenses, and `policies/index.html`, which redirects the old
+vyant.ai/policies address to vyant.ai/legal.
 
 ## Cookie banner and Google Tag Manager
 
