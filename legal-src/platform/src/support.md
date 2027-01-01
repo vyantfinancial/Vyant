@@ -15,7 +15,7 @@ Vyant will make all possible efforts to respond to enquiries outside the Support
 
 | Need | Contact |
 | --- | --- |
-| Technical support: Integration, Dashboard, statements and Platform Commission | support@vyant.ai, or by telephone: [US support number] (US) and [UK support number] (UK) |
+| Technical support: Integration, Dashboard, statements and Platform Commission | tech@vyant.ai, or by telephone: [US support number] (US) and [UK support number] (UK) |
 | Approval of Capital marketing material | support@vyant.ai (Compliance Guidelines 2.1) |
 | Business User questions about Embedded Capital | Business Users contact support@vyant.ai directly |
 | Complaints | complaints@vyant.ai |
