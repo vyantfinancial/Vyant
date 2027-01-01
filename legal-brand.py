@@ -9,7 +9,7 @@ If it is rebuilt and copied into legal/ again, run this script afterwards:
 It is safe to run more than once. It only touches legal/*.html; the shared styles live in
 legal/site.css (site tokens, header, footer) and legal/legal.css (document layout).
 """
-import pathlib, re, sys
+import hashlib, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent
 legal = root / "legal"
@@ -55,6 +55,7 @@ changed = 0
 for page in sorted(legal.glob("*.html")):
     s = page.read_text(encoding="utf-8")
     before = s
+    s = re.sub(r'(href="(?:site|legal)\.css)\?v=[0-9a-f]+"', r'\1"', s)      # put back at the end of this script
     # fonts and favicon
     s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?family=[^"]+" rel="stylesheet">', FONT, s)
     if 'href="/favicon.svg"' not in s:
@@ -93,3 +94,14 @@ runpy.run_path(str(root / "legal-policies.py"))
 
 # and the cookie banner on every page
 runpy.run_path(str(root / "sync-consent.py"))
+
+# stylesheet addresses carry a hash of their content: browsers keep the CSS for hours, and a new page must never
+# load with an old copy of its styles
+ver = {f: hashlib.sha256((legal / f).read_bytes()).hexdigest()[:10] for f in ("site.css", "legal.css")}
+n = 0
+for page in [*legal.glob("*.html"), *(root / d / "index.html" for d in ("privacy", "terms", "cookies", "licenses"))]:
+    s = page.read_text(encoding="utf-8")
+    new = re.sub(r'href="(site|legal)\.css(?:\?v=[0-9a-f]+)?"', lambda m: f'href="{m[1]}.css?v={ver[m[1] + ".css"]}"', s)
+    if new != s:
+        page.write_text(new, encoding="utf-8"); n += 1
+print(f"stylesheet versions set on {n} page(s)")
